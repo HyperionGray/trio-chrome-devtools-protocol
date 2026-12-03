@@ -47,6 +47,19 @@ You can also provide a WebSocket URL directly if you already have it::
     async with open_cdp('ws://localhost:9222/devtools/browser/...') as conn:
         ...
 
+Hosted Chromium services may provide a browser-level ``wss://`` URL with an
+access token in the path or query string. Pass that complete URL directly and
+read it from a secret or environment variable::
+
+    import os
+
+    async with open_cdp(os.environ['CDP_URL']) as conn:
+        ...
+
+Keep the endpoint out of source control and shared logs. For a verified hosted
+example, see the `Cloudbrowser CDP connection guide
+<https://cloudbrowser.tv/docs/connections>`_.
+
 Basic Example
 -------------
 
